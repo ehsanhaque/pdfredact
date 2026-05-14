@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PDF Redact — Remove PII from Bank Statements</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="/static/manifest.json" />
+
+  <!-- iOS Safari PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PDF Redact" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/static/icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="/static/icons/icon-167.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/icon-180.png" />
+
+  <!-- Theme colour for browser chrome -->
+  <meta name="theme-color" content="#0a0f1e" />
+
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -123,5 +139,10 @@
 <footer>Files are processed in memory and never stored on disk.</footer>
 
 <script src="/static/script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
 </body>
 </html>
